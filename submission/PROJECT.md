@@ -39,4 +39,4 @@ Fictitious data only. No funds move and no securities or legal assignment are cr
 
 ## Entrant to complete
 
-Team, eligibility, repository and video URLs, AI-assistance disclosure, and any required format must follow the official form. Nothing has been deployed, published or submitted.
+**Repository:** https://github.com/AlgofootPrint/Hullwoven. Team, eligibility, video URL, AI-assistance disclosure and any required format must follow the official form. The app is not deployed (it runs locally), and nothing has been submitted yet.
