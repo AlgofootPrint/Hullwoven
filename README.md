@@ -6,6 +6,20 @@ When a repair job is accepted, the buyer often keeps part of the price back unti
 
 Everything in the demo is fictitious: the vessel *Mirae Star*, the yard, the supplier, the buyer, the keys and every amount. No money moves, no security is issued and no legal assignment happens.
 
+![Hullwoven claim desk: the repair is signed off, the last 10% waits a year](docs/screenshots/hero.png)
+
+## Screenshots
+
+| A claim with an open defect notice is refused | A clean, three-way-signed claim passes every check |
+|---|---|
+| ![Assignment blocked: 7 of 8 checks passed, no open defect notice failed](docs/screenshots/blocked.png) | ![All 8 checks passed: this claim can be assigned once](docs/screenshots/verified.png) |
+| **Registered on Solana devnet:** assign-once slot, one non-transferable claim token, 2-of-2 buyer + surveyor authority, chain state re-read | **Defect upheld:** buyer and surveyor co-sign a freeze, so the claim token cannot be redeemed |
+| ![Solana claim registry panel after registration on devnet](docs/screenshots/registered.png) | ![Claim token frozen on-chain as a defect hold](docs/screenshots/frozen.png) |
+
+<p align="center"><img src="docs/screenshots/mobile-ko-registered.png" width="300" alt="Korean interface on a 390-pixel phone screen, showing the registered claim"><br><sub>Fully bilingual (English / 한국어) and responsive down to 320 px.</sub></p>
+
+All screenshots are from the running app with fictitious data; the registered and frozen states are live devnet transactions. Regenerate them with `HW_CAPTURE_LIVE=1 node scripts/capture.mjs`.
+
 ## Run locally
 
 Requires Node.js 24+ and npm. No API keys, accounts, wallet or funds are needed.
