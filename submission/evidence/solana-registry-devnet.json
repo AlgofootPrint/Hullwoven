@@ -1,0 +1,241 @@
+{
+  "at": "2026-12-08T22:59:52.965Z",
+  "rpc": "https://api.devnet.solana.com",
+  "status": {
+    "cluster": "devnet",
+    "rpc": "https://api.devnet.solana.com",
+    "desk": "2LSDHrGSueNJohcgp2kMER3GRA4ni7eQGCF76kobFfKb",
+    "purchaser": "F8GCcH8zxK1eTerdHZY3zW682vC9nyRqcyvbkAcSbyCr",
+    "cosigners": {
+      "buyer": "G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH",
+      "surveyor": "74sSPrgvt3RJunqos74cRkN9F1CHTcPgBeRuevzwewUA"
+    },
+    "threshold": "2-of-2",
+    "balanceSol": 0.0762591,
+    "reachable": true
+  },
+  "claimId": "MRO-HB-2026-635",
+  "receiptId": "HW-MRO-DD79C6FC8FBB",
+  "receiptHash": "dd79c6fc8fbb5a13dc1366949666770c32eb146e0f177d61ad1036c81bb2d20f",
+  "termsHash": "e44e54ec06bc7e79c6c66b726de12567b0313179235da6b6b3d469a2e51311ef",
+  "partyKeysLoadedByScript": false,
+  "steps": [
+    {
+      "step": "register",
+      "ok": true,
+      "signature": "msdXftHfiwRLZKxkfDK7GSoVNRXQiEZQKiWkwQixMsRAggE4HVkBCVDDHp2AcEvT2MFocT9p1c2Mc4MPHpiMYom",
+      "explorer": "https://explorer.solana.com/tx/msdXftHfiwRLZKxkfDK7GSoVNRXQiEZQKiWkwQixMsRAggE4HVkBCVDDHp2AcEvT2MFocT9p1c2Mc4MPHpiMYom?cluster=devnet",
+      "inspection": {
+        "registered": true,
+        "valid": true,
+        "frozen": false,
+        "released": false,
+        "redeemable": true,
+        "authorityMode": "cosigned",
+        "slotBase": "buyer",
+        "issues": [],
+        "addresses": {
+          "registry": "6t4zGbCe2xCXqQVXqzMQxZdy2GnRvkKXzBWmXwwJpEDk",
+          "mint": "5A4fTbnqinManCdrcagVAxWrKvjkPHnbyowkNZyUa5SP",
+          "holderAccount": "5fr1iZadf2fYq5XUKxBxgecGYaEDpLqY5YgWu7tkeW7u",
+          "authority": "8dPSsyzhrorkN2mZCs3twjd947vDvPEMXx2S74ohG6Nv"
+        }
+      }
+    },
+    {
+      "step": "second-registration",
+      "rejectedOnChain": true,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 0
+          }
+        ]
+      },
+      "signers": [
+        "2LSDHrGSueNJohcgp2kMER3GRA4ni7eQGCF76kobFfKb",
+        "74sSPrgvt3RJunqos74cRkN9F1CHTcPgBeRuevzwewUA",
+        "G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH"
+      ],
+      "logs": [
+        "Create Account: account Address { address: 6t4zGbCe2xCXqQVXqzMQxZdy2GnRvkKXzBWmXwwJpEDk, base: Some(G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH) } already in use",
+        "Program 11111111111111111111111111111111 failed: custom program error: 0x0"
+      ],
+      "signature": "122c9WHdY6kjaU5Yoemxo9TFvBMXc2DJBTR4PbsApSAeeKcZZ9ugXohwTwyw3peZTwikEGrvj5a5YEkfqj6MndmL",
+      "explorer": "https://explorer.solana.com/tx/122c9WHdY6kjaU5Yoemxo9TFvBMXc2DJBTR4PbsApSAeeKcZZ9ugXohwTwyw3peZTwikEGrvj5a5YEkfqj6MndmL?cluster=devnet"
+    },
+    {
+      "step": "second-desk-registration",
+      "secondDesk": "99cG3VDLZ86rMLFxEiGbwVHiVhkqmfPC6vBKQx4d9TW8",
+      "sameSlot": "6t4zGbCe2xCXqQVXqzMQxZdy2GnRvkKXzBWmXwwJpEDk",
+      "cosignerAnswer": "buyer refused: other-desk",
+      "simulated": true,
+      "rejectedByRuntime": true,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 0
+          }
+        ]
+      },
+      "logs": [
+        "Create Account: account Address { address: 6t4zGbCe2xCXqQVXqzMQxZdy2GnRvkKXzBWmXwwJpEDk, base: Some(G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH) } already in use",
+        "Program 11111111111111111111111111111111 failed: custom program error: 0x0"
+      ],
+      "fundSignature": "P5BJbFzg2fGzQCdgLsUWbexCtfxDjuzzxcLaUace8eX6WXB91TNRoRdt5NZB2B1BGoZNtthGEGwsPkAmSvfUCLu",
+      "returnSignature": "4PNEtoappVKqLVvRMuz4z3VECU5Q4mFCup2VQY5PAoJWB5ZdW8y1dcZmX8X6UgE2d79VMj3o9PYFtzPxUg9S5c46"
+    },
+    {
+      "step": "state-after-second-attempt",
+      "stillExactlyOneToken": true,
+      "inspection": {
+        "registered": true,
+        "valid": true,
+        "frozen": false,
+        "released": false,
+        "redeemable": true,
+        "authorityMode": "cosigned",
+        "slotBase": "buyer",
+        "issues": [],
+        "addresses": {
+          "registry": "6t4zGbCe2xCXqQVXqzMQxZdy2GnRvkKXzBWmXwwJpEDk",
+          "mint": "5A4fTbnqinManCdrcagVAxWrKvjkPHnbyowkNZyUa5SP",
+          "holderAccount": "5fr1iZadf2fYq5XUKxBxgecGYaEDpLqY5YgWu7tkeW7u",
+          "authority": "8dPSsyzhrorkN2mZCs3twjd947vDvPEMXx2S74ohG6Nv"
+        }
+      }
+    },
+    {
+      "step": "desk-alone-freeze",
+      "rejectedOnChain": true,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 4
+          }
+        ]
+      },
+      "signers": [
+        "2LSDHrGSueNJohcgp2kMER3GRA4ni7eQGCF76kobFfKb"
+      ],
+      "logs": [
+        "Program log: Error: owner does not match",
+        "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb failed: custom program error: 0x4"
+      ],
+      "signature": "4uUtVL8wtssokGaohYv1rBUkSZ1CbszDYwLwNBkcPaE8zW38BnpfhH8DzqmGmftKZSomrcLZub4XzJruN71JYTLn",
+      "explorer": "https://explorer.solana.com/tx/4uUtVL8wtssokGaohYv1rBUkSZ1CbszDYwLwNBkcPaE8zW38BnpfhH8DzqmGmftKZSomrcLZub4XzJruN71JYTLn?cluster=devnet"
+    },
+    {
+      "step": "buyer-alone-freeze",
+      "rejectedOnChain": true,
+      "error": {
+        "InstructionError": [
+          0,
+          "MissingRequiredSignature"
+        ]
+      },
+      "signers": [
+        "2LSDHrGSueNJohcgp2kMER3GRA4ni7eQGCF76kobFfKb",
+        "G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH"
+      ],
+      "logs": [
+        "Program log: Error: MissingRequiredSignature",
+        "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb failed: missing required signature for instruction"
+      ],
+      "signature": "3LbC36zPqtHUkW8Y3GBQEhH2Zv5UUZ4yD6RG1pWHS2XCWtzKQdf9cYFfBdXeuWw2hUitajwnfQSQmFz4AZkqtd8A",
+      "explorer": "https://explorer.solana.com/tx/3LbC36zPqtHUkW8Y3GBQEhH2Zv5UUZ4yD6RG1pWHS2XCWtzKQdf9cYFfBdXeuWw2hUitajwnfQSQmFz4AZkqtd8A?cluster=devnet"
+    },
+    {
+      "step": "freeze-defect-hold",
+      "ok": true,
+      "signature": "2jMf4QnhMmtEfPt2Y9JavTtqH2MTXMvv67UT1Lsoxd5mpZkeHQJ8WTkcSqB2m6bD9jEzSK1Xrjo4TUpUXfPbmbv4",
+      "explorer": "https://explorer.solana.com/tx/2jMf4QnhMmtEfPt2Y9JavTtqH2MTXMvv67UT1Lsoxd5mpZkeHQJ8WTkcSqB2m6bD9jEzSK1Xrjo4TUpUXfPbmbv4?cluster=devnet",
+      "frozen": true
+    },
+    {
+      "step": "redeem-while-frozen",
+      "rejectedOnChain": true,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 17
+          }
+        ]
+      },
+      "signers": [
+        "2LSDHrGSueNJohcgp2kMER3GRA4ni7eQGCF76kobFfKb",
+        "74sSPrgvt3RJunqos74cRkN9F1CHTcPgBeRuevzwewUA",
+        "G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH"
+      ],
+      "logs": [
+        "Program log: Error: Account is frozen",
+        "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb failed: custom program error: 0x11"
+      ],
+      "signature": "3aSG1oi6ZTtFdt33ihZFTq5HaUSEkHtsa2rbgXph2vRyiNc3WRCQapTesTbXP2jwHUv8SwxuPvyDpJHN4hq95B15",
+      "explorer": "https://explorer.solana.com/tx/3aSG1oi6ZTtFdt33ihZFTq5HaUSEkHtsa2rbgXph2vRyiNc3WRCQapTesTbXP2jwHUv8SwxuPvyDpJHN4hq95B15?cluster=devnet",
+      "deskRefusedFirst": true,
+      "deskReason": "A claim under defect hold cannot be redeemed. Resolve the defect first."
+    },
+    {
+      "step": "thaw-defect-rejected",
+      "ok": true,
+      "signature": "5bDXpP3U1RJ7tW2h1W7ZyTGkUuqQbX6BqxjEgPwR8DUgFfGGVN2G2kujHYyLAtzBV85An8CpaPteHt6CG7Ke2MxF",
+      "explorer": "https://explorer.solana.com/tx/5bDXpP3U1RJ7tW2h1W7ZyTGkUuqQbX6BqxjEgPwR8DUgFfGGVN2G2kujHYyLAtzBV85An8CpaPteHt6CG7Ke2MxF?cluster=devnet",
+      "frozen": false
+    },
+    {
+      "step": "redeem-burn-at-release",
+      "ok": true,
+      "signature": "3tNaJ8MwqRwEjzkQgjJgeKWbp7euzwgorzuKqjWTimPVC3q1WbU537Kw1mvKXPBG6Uwnd3CqauAt4eMqn5Rh7PED",
+      "explorer": "https://explorer.solana.com/tx/3tNaJ8MwqRwEjzkQgjJgeKWbp7euzwgorzuKqjWTimPVC3q1WbU537Kw1mvKXPBG6Uwnd3CqauAt4eMqn5Rh7PED?cluster=devnet",
+      "released": true,
+      "valid": true
+    },
+    {
+      "step": "second-redeem",
+      "rejectedOnChain": true,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1
+          }
+        ]
+      },
+      "signers": [
+        "2LSDHrGSueNJohcgp2kMER3GRA4ni7eQGCF76kobFfKb",
+        "74sSPrgvt3RJunqos74cRkN9F1CHTcPgBeRuevzwewUA",
+        "G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH"
+      ],
+      "logs": [
+        "Program log: Error: insufficient funds",
+        "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb failed: custom program error: 0x1"
+      ],
+      "signature": "3ftdHzNvReL9TLJcc8LoUjgch2ug3vpQYNFcYJdsHVvf2REpKxj5CYeuiAZPpd6jCdTPJmybzSDcgL5TjdLTfXsB",
+      "explorer": "https://explorer.solana.com/tx/3ftdHzNvReL9TLJcc8LoUjgch2ug3vpQYNFcYJdsHVvf2REpKxj5CYeuiAZPpd6jCdTPJmybzSDcgL5TjdLTfXsB?cluster=devnet"
+    }
+  ],
+  "authority": {
+    "address": "8dPSsyzhrorkN2mZCs3twjd947vDvPEMXx2S74ohG6Nv",
+    "threshold": "2-of-2",
+    "perClaim": true,
+    "buyer": "G7ccPcCp9i2JyLeHsTz3WzX25GsLmgzRSoD6EcdXtaHH",
+    "surveyor": "74sSPrgvt3RJunqos74cRkN9F1CHTcPgBeRuevzwewUA",
+    "buyerIsPacketSigner": true,
+    "surveyorIsPacketSigner": true,
+    "authorityMode": "cosigned"
+  },
+  "memo": {
+    "text": "HW3|MRO-HB-2026-635|3XnG_I-7WhPcE2aUlmZ3DDLrFG4PF31hrRA2yBuy0g8",
+    "decoded": {
+      "claimId": "MRO-HB-2026-635",
+      "receiptHash": "dd79c6fc8fbb5a13dc1366949666770c32eb146e0f177d61ad1036c81bb2d20f"
+    },
+    "matchesReceipt": true
+  },
+  "pass": true
+}

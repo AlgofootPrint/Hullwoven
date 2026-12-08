@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+import {mkdir} from 'node:fs/promises';
+const pause=(ms:number)=>new Promise(r=>setTimeout(r,ms));
+test('Hullwoven holdback claim walkthrough @demo',async({browser,request})=>{
+ test.setTimeout(300_000);
+ const {token}=await (await request.get('/api/claim-desk')).json();await request.post('/api/test/reset',{headers:{'x-hw-session':token,'content-type':'application/json'},data:{}});
+ await mkdir('test-results/evidence/demo',{recursive:true});
+ const context=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:'test-results/evidence/demo',size:{width:1440,height:900}}});const page=await context.newPage();
+ const caption=(text:string)=>page.evaluate(t=>{let el=document.getElementById('hw-caption');if(!el){el=document.createElement('div');el.id='hw-caption';el.setAttribute('aria-hidden','true');el.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99;width:min(980px,90vw);padding:14px 24px;border-radius:12px;background:rgba(15,42,61,.95);color:#f3f0e8;font:500 21px/1.4 "IBM Plex Sans",sans-serif;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35);border-bottom:3px solid #ff7a3d';document.body.appendChild(el);}el.textContent=t;},text);
+ await page.goto('http://127.0.0.1:4320');await page.evaluate(()=>document.fonts.ready);await caption('A Busan repair is signed off — but ₩18M (10%) stays held for a 12-month warranty.');await pause(3500);
+ await page.getByRole('link',{name:'Open the claim desk'}).click();await caption('Can that holdback be sold safely? Four signed packets. Only one should pass.');await pause(2500);
+ await caption('B: validly signed — but claims ₩1M more than the buyer accepted.');await page.getByRole('radio',{name:/Inflated holdback/}).check();await page.getByRole('button',{name:'Verify the work packet'}).click();await expect(page.getByText('Assignment blocked')).toBeVisible();await pause(2200);
+ await caption('D: the buyer has raised a defect. The claim freezes.');await page.getByRole('radio',{name:/Open defect notice/}).check();await page.getByRole('button',{name:'Verify the work packet'}).click();await expect(page.getByText('Assignment blocked')).toBeVisible();await pause(2000);
+ await caption('A: clean. Supplier, buyer and surveyor signed the same packet. 8 of 8 checks pass.');await page.getByRole('radio',{name:/Accepted work/}).check();await page.getByRole('button',{name:'Verify the work packet'}).click();await expect(page.getByText('All checks passed')).toBeVisible();await pause(1200);
+ await page.locator('.split').scrollIntoViewIfNeeded();await caption('5% stays with the supplier as a defect reserve. Supplier could receive ₩16,029,000 today. Not a yield.');await pause(3500);
+ await caption('Record one hash-chained receipt. No funds move.');await page.getByRole('button',{name:'Record assignment rehearsal'}).click();await expect(page.getByText('No funds moved')).toBeVisible();await pause(2000);
+ await page.locator('.registry').scrollIntoViewIfNeeded();await expect(page.getByRole('button',{name:/Register on Solana devnet/})).toBeEnabled({timeout:30_000});await pause(1500);
+ await caption('Register on Solana devnet: an assign-once slot + exactly 1 non-transferable claim token. Only buyer + surveyor together (2-of-2 multisig) can freeze or burn it — not the desk.');await page.getByRole('button',{name:/Register on Solana devnet/}).click();await expect(page.locator('.registry-facts')).toBeVisible({timeout:90_000});await expect(page.locator('.registry')).toContainText('Chain state re-read and verified');await pause(3500);
+ await caption('Chain re-read and verified. Now the buyer finds a defect…');await pause(1500);await page.getByRole('button',{name:'Uphold defect: freeze claim token'}).click();await expect(page.locator('.registry-frozen')).toBeVisible({timeout:90_000});await caption('…buyer and surveyor co-sign, and the claim token is frozen on-chain. The desk alone could not do this. It cannot be redeemed while the hold stands.');await pause(3000);
+ await caption('The survey rejects the defect: co-signed thaw. At warranty end a co-signed burn closes the record; it can never be collected twice.');await page.getByRole('button',{name:'Reject defect: thaw claim token'}).click();await expect(page.getByRole('button',{name:'Warranty ended: redeem claim token'})).toBeVisible({timeout:90_000});await pause(1500);
+ await page.getByRole('button',{name:'Warranty ended: redeem claim token'}).click();await expect(page.locator('.registry-released')).toBeVisible({timeout:90_000});await pause(3500);
+ await page.getByRole('button',{name:'Verify again'}).scrollIntoViewIfNeeded();await caption('Try to sell the same claim twice?');await page.getByRole('button',{name:'Verify again'}).click();await expect(page.locator('.checks .bad')).toContainText('Not previously assigned');await pause(2000);
+ await caption('Refused — and devnet itself rejects a second registration (“account already in use”). Every attempt is logged.');await page.locator('#audit').scrollIntoViewIfNeeded();await pause(3200);
+ await page.getByRole('button',{name:'한국어'}).click();await caption('부산 선박 수리 유보금 — 한국어 완전 지원. Fully bilingual.');await pause(2500);
+ await page.locator('#method').scrollIntoViewIfNeeded();await caption('Hullwoven — evidence before liquidity. Fictitious demo data.');await pause(3000);
+ const video=page.video();await context.close();if(video){await video.saveAs('test-results/evidence/demo/hullwoven-walkthrough.webm');await video.delete();}
+});

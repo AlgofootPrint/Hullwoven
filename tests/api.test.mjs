@@ -1,0 +1,25 @@
+import {test,before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {setTimeout as delay} from 'node:timers/promises';
+import {randomUUID} from 'node:crypto';
+const base='http://127.0.0.1:4350';let child,desk;
+before(async()=>{child=spawn(process.execPath,['server/index.mjs'],{env:{...process.env,PORT:'4350',HW_TEST_DB:`api-${randomUUID()}.sqlite`},stdio:'ignore'});for(let i=0;i<300;i++){try{const r=await fetch(base+'/api/claim-desk');if(r.ok){desk=await r.json();return;}}catch{}await delay(100);}throw new Error('API server did not start');});
+after(()=>child?.kill());
+const post=(path,data,headers={})=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json','x-hw-session':desk.token,...headers},body:JSON.stringify(data)});
+test('health is labelled local-demo and static pages carry a CSP',async()=>{assert.deepEqual(await fetch(base+'/api/health').then(r=>r.json()),{ok:true,mode:'local-demo'});const page=await fetch(base);if(page.status===200)assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));});
+test('desk exposes fixture, terms and public keys but no private keys',async()=>{assert.equal(desk.packets.length,4);assert.equal(desk.asset.illustrative,true);assert.equal(desk.terms.warrantyMonths,12);assert.doesNotMatch(JSON.stringify(desk),/PRIVATE KEY/);});
+test('legacy retrofit routes are gone',async()=>{assert.equal((await fetch(base+'/api/desk')).status,404);assert.equal((await post('/api/distribute',{})).status,404);});
+test('cross-origin writes and missing session tokens are denied',async()=>{assert.equal((await post('/api/claim/verify',{packet:desk.packets[0]},{origin:'https://attacker.example'})).status,403);assert.equal((await post('/api/claim/verify',{packet:desk.packets[0]},{'x-hw-session':''})).status,403);});
+test('non-JSON content type, null bodies and missing packets are rejected cleanly',async()=>{assert.equal((await fetch(base+'/api/claim/verify',{method:'POST',headers:{'content-type':'text/plain','x-hw-session':desk.token},body:'x'})).status,415);assert.equal((await post('/api/claim/verify',null)).status,400);assert.equal((await post('/api/claim/verify',{})).status,400);assert.equal((await post('/api/claim/assign',{requestKey:'request-missing'})).status,400);});
+test('oversized evidence is rejected before parsing',async()=>{assert.equal((await post('/api/claim/verify',{padding:'x'.repeat(65000)})).status,413);});
+test('each demo case reaches its intended decision and the audit log records it',async()=>{const results=[];for(const packet of desk.packets)results.push(await post('/api/claim/verify',{packet}).then(r=>r.json()));assert.deepEqual(results.map(r=>r.allowed),[true,false,false,false]);assert.equal(results[0].trust,undefined);const {audit}=await fetch(base+'/api/claim/audit').then(r=>r.json());assert.ok(audit.length>=4);});
+test('a tampered amount with original signatures is blocked',async()=>{const p=structuredClone(desk.packets[0]);p.payload.holdbackWon-=1;const r=await post('/api/claim/verify',{packet:p}).then(r=>r.json());assert.equal(r.allowed,false);assert.equal(r.checks.find(c=>c.id==='supplier').pass,false);});
+test('eight simultaneous assignment requests create exactly one receipt',async()=>{const results=await Promise.all(Array.from({length:8},(_,i)=>post('/api/claim/assign',{packet:desk.packets[0],requestKey:`concurrency-${i}-${randomUUID().slice(0,8)}`})));assert.equal(results.filter(r=>r.status===201).length,1);assert.equal(results.filter(r=>r.status===422).length,7);const d=await fetch(base+'/api/claim-desk').then(r=>r.json());assert.equal(d.receipts.length,1);});
+test('refused on-chain actions are logged in the audit trail with the claim id and a reason code',async()=>{
+ const r=await post('/api/claim/freeze',{claimId:'MRO-HB-2026-041'});
+ assert.equal(r.status,404);const body=await r.json();assert.equal(body.code,'state');assert.equal(body.reason,'not-registered');
+ const {audit}=await fetch(base+'/api/claim/audit').then(x=>x.json());
+ const row=audit.find(a=>a.reason==='On-chain freeze: state/not-registered');
+ assert.ok(row,'refusal logged');assert.equal(row.outcome,'blocked');assert.equal(row.claim_id,'MRO-HB-2026-041');
+});

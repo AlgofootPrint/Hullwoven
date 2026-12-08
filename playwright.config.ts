@@ -1,0 +1,6 @@
+import {defineConfig,chromium} from '@playwright/test';
+import {existsSync,readdirSync} from 'node:fs';
+import {join} from 'node:path';
+let executablePath=process.env.HW_CHROMIUM_PATH;
+if(!executablePath&&!existsSync(chromium.executablePath())&&process.env.LOCALAPPDATA){const cache=join(process.env.LOCALAPPDATA,'ms-playwright');if(existsSync(cache)){const cached=readdirSync(cache).filter(p=>p.startsWith('chromium-')).sort().reverse().map(p=>join(cache,p,'chrome-win64','chrome.exe')).find(existsSync);executablePath=cached;}}
+export default defineConfig({testDir:'./tests/browser',outputDir:'./test-results/runs',grep:process.env.HW_RECORD_DEMO==='1'?/@demo/:process.env.HW_REVIEW_MEDIA==='1'?/@media/:undefined,grepInvert:process.env.HW_RECORD_DEMO==='1'||process.env.HW_REVIEW_MEDIA==='1'?undefined:/@demo|@media/,fullyParallel:false,workers:1,retries:0,timeout:60000,expect:{timeout:10000},reporter:[['list']],use:{baseURL:'http://127.0.0.1:4320',launchOptions:{executablePath},headless:true,trace:'retain-on-failure'},webServer:{command:'node server/index.mjs',url:'http://127.0.0.1:4320/api/health',reuseExistingServer:false,env:{PORT:'4320',...(process.env.HW_RECORD_DEMO==='1'?{HW_SOLANA_RPC:'https://api.devnet.solana.com',HW_SOLANA_IDENTITY:'solana-desk.json'}:{HW_SOLANA_RPC:'http://127.0.0.1:9'}),HW_TEST_DB:`browser-${Date.now()}.sqlite`}}});

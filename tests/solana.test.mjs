@@ -1,0 +1,8 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { witnessMemo,createWitnessTransaction,matchesWitness,MEMO_PROGRAM } from '../src/solana.mjs';
+import { Keypair } from '@solana/web3.js';
+const receipt={receiptHash:'a'.repeat(64),termsHash:'b'.repeat(64)};
+test('Solana instruction binds exact receipt and terms hash with required wallet signer',async()=>{const key=Keypair.generate().publicKey;const tx=await createWitnessTransaction(receipt,key.toString(),'11111111111111111111111111111111');assert.equal(tx.instructions.length,1);assert.equal(tx.instructions[0].programId.toString(),MEMO_PROGRAM);assert.equal(tx.instructions[0].data.toString(),witnessMemo(receipt));assert.equal(tx.instructions[0].keys[0].isSigner,true);assert.equal(tx.feePayer.toString(),key.toString());assert.equal(tx.instructions[0].keys[0].isWritable,false);assert.ok(tx.serializeMessage().length<1232)});
+test('witness verifier rejects failed transactions, wrong memo and wrong signer',()=>{const tx={meta:{err:null},transaction:{message:{accountKeys:[{pubkey:'demo',signer:true}],instructions:[{programId:MEMO_PROGRAM,parsed:witnessMemo(receipt)}]}}};assert.equal(matchesWitness(tx,receipt,'demo'),true);assert.equal(matchesWitness(tx,receipt,'attacker'),false);assert.equal(matchesWitness(tx,{...receipt,receiptHash:'c'.repeat(64)},'demo'),false);tx.meta.err='failed';assert.equal(matchesWitness(tx,receipt,'demo'),false);assert.equal(matchesWitness(null,receipt,'demo'),false)});
+test('malformed commitment cannot construct a witness',()=>assert.throws(()=>witnessMemo({receiptHash:'fake',termsHash:'b'.repeat(64)})));
